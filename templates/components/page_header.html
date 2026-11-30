@@ -12,7 +12,7 @@
         {%- set feed_url = config.feed_filenames[0] -%}
         {%- set feed_icon %}{{< feed_icon_name />}}{% endset -%}
         <a class="no-hover-padding social" rel="{{ rel_attributes }}" {{ blank_target }} href="{{ get_url(path=term.path ~ feed_url, lang=lang, trailing_slash=false) | safe }}">
-            <img loading="lazy" alt="feed" title="feed" src="{{ get_url(path='/social_icons/' ~ feed_icon | trim ~ '.svg') }}">
+            <img loading="lazy" decoding="async" alt="feed" title="feed" src="{{ get_url(path='/social_icons/' ~ feed_icon | trim ~ '.svg') }}">
         </a>
     {% endif %}
 </h1>
