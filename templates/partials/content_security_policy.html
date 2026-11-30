@@ -72,16 +72,23 @@ content="default-src 'self'
         {%- set connect_src = connect_src ~ " ws:" -%}
     {%- endif -%}
 
+    {#- Sources are only added when the directive doesn't have them yet, so a configured 'self' isn't repeated. -#}
     {%- for domain in config.extra.allowed_domains -%}
         {%- if domain.directive == "connect-src" -%}
-            {%- set configured_connect_src = domain.domains | join(sep=' ') | safe -%}
-            {%- set_global connect_src = connect_src ~ " " ~ configured_connect_src  -%}
+            {%- for source in domain.domains -%}
+                {%- if source not in connect_src | split(pat=" ") -%}
+                    {%- set_global connect_src = connect_src ~ " " ~ source -%}
+                {%- endif -%}
+            {%- endfor -%}
             {%- continue -%}
         {%- endif -%}
 
         {%- if domain.directive == "script-src" -%}
-            {%- set configured_script_src = domain.domains | join(sep=' ') | safe -%}
-            {%- set_global script_src = script_src ~ " " ~ configured_script_src  -%}
+            {%- for source in domain.domains -%}
+                {%- if source not in script_src | split(pat=" ") -%}
+                    {%- set_global script_src = script_src ~ " " ~ source -%}
+                {%- endif -%}
+            {%- endfor -%}
             {%- continue -%}
         {%- endif -%}
 
@@ -89,19 +96,22 @@ content="default-src 'self'
         {{ domain.directive }} {{ domain.domains | join(sep=' ') | safe -}}
 
         {%- if domain.directive == "style-src" -%}
-            {%- if utterances_enabled or hyvortalk_enabled or mermaid_enabled %} 'unsafe-inline'
+            {%- if (utterances_enabled or hyvortalk_enabled or mermaid_enabled) and "'unsafe-inline'" not in domain.domains %} 'unsafe-inline'
             {%- endif -%}
         {%- endif -%}
 
         {%- if domain.directive == "font-src" -%}
-            {%- if mermaid_enabled %} 'self'
+            {%- if mermaid_enabled and "'self'" not in domain.domains %} 'self'
             {%- endif -%}
         {%- endif -%}
 
         {%- if domain.directive == "frame-src" -%}
-            {%- if giscus_enabled %} giscus.app
-            {%- elif utterances_enabled %} utteranc.es
-            {%- elif hyvortalk_enabled %} talk.hyvor.com
+            {%- if giscus_enabled -%}
+                {%- if "giscus.app" not in domain.domains %} giscus.app{% endif -%}
+            {%- elif utterances_enabled -%}
+                {%- if "utteranc.es" not in domain.domains %} utteranc.es{% endif -%}
+            {%- elif hyvortalk_enabled -%}
+                {%- if "talk.hyvor.com" not in domain.domains %} talk.hyvor.com{% endif -%}
             {%- endif %}
         {%- endif -%}
 
