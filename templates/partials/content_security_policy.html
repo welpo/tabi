@@ -1,7 +1,6 @@
 <meta http-equiv="Content-Security-Policy"
 content="default-src 'self'
 {%- if config.extra.allowed_domains -%}
-;
     {#- Check if a comment system is enabled to allow the necessary domains and directives -#}
     {%- set utterances_enabled = config.extra.utterances.enabled_for_all_posts or page?.extra?.utterances -%}
     {%- set giscus_enabled = config.extra.giscus.enabled_for_all_posts or page?.extra?.giscus -%}
@@ -9,121 +8,87 @@ content="default-src 'self'
     {%- set isso_enabled = config.extra.isso.enabled_for_all_posts or page?.extra?.isso -%}
     {%- if page -%}
         {%- set iine_enabled %}{{< evaluate_setting_priority setting="iine" default_global_value="false" />}}{% endset %}{% set iine_enabled = iine_enabled | trim == "true" -%}
-    {%- endif -%}
-    {%- if page -%}
         {%- set mermaid_enabled %}{{< evaluate_setting_priority setting="mermaid" default_global_value="false" />}}{% endset %}{% set mermaid_enabled = mermaid_enabled | trim == "true" -%}
     {%- endif -%}
     {%- set serve_local_mermaid = config.extra.serve_local_mermaid | default(value=true) -%}
 
-    {#- Initialise a base script-src directive -#}
-    {%- set script_src = "script-src 'self'" -%}
-
-    {#- Initialise a base connect-src directive -#}
-    {%- set connect_src = "connect-src 'self'" -%}
+    {%- set script_src = ["'self'"] -%}
+    {%- set connect_src = ["'self'"] -%}
 
     {# Base logic for appending analytics domains #}
     {%- set analytics_url = config.extra.analytics.self_hosted_url | default(value="") %}
     {%- if analytics_url -%}
-        {%- set script_src = script_src ~ " " ~ analytics_url -%}
-        {%- set connect_src = connect_src ~ " " ~ analytics_url -%}
+        {%- set script_src = [...script_src, analytics_url] -%}
+        {%- set connect_src = [...connect_src, analytics_url] -%}
     {%- else -%}
         {%- if config.extra.analytics.service -%}
             {%- if config.extra.analytics.service == "goatcounter" -%}
-                {%- set script_src = script_src ~ " gc.zgo.at" -%}
-                {%- set connect_src = connect_src ~ " " ~ config.extra.analytics.id ~ ".goatcounter.com/count" -%}
+                {%- set script_src = [...script_src, "gc.zgo.at"] -%}
+                {%- set connect_src = [...connect_src, config.extra.analytics.id ~ ".goatcounter.com/count"] -%}
             {%- elif config.extra.analytics.service == "umami" -%}
-                {%- set script_src = script_src ~ " cloud.umami.is" -%}
-                {%- set connect_src = connect_src ~ " *.umami.dev *.umami.is" -%}
+                {%- set script_src = [...script_src, "cloud.umami.is"] -%}
+                {%- set connect_src = [...connect_src, "*.umami.dev", "*.umami.is"] -%}
             {%- elif config.extra.analytics.service == "plausible" -%}
-                {%- set script_src = script_src ~ " plausible.io" -%}
-                {%- set connect_src = connect_src ~ " plausible.io" -%}
+                {%- set script_src = [...script_src, "plausible.io"] -%}
+                {%- set connect_src = [...connect_src, "plausible.io"] -%}
             {%- endif -%}
         {%- endif -%}
     {%- endif -%}
 
     {%- if hyvortalk_enabled -%}
-        {%- set connect_src = connect_src ~ " talk.hyvor.com" -%}
-        {%- set script_src = script_src ~ " talk.hyvor.com" -%}
+        {%- set connect_src = [...connect_src, "talk.hyvor.com"] -%}
+        {%- set script_src = [...script_src, "talk.hyvor.com"] -%}
     {%- elif isso_enabled -%}
-        {%- set connect_src = connect_src ~ " " ~ config.extra.isso.endpoint_url -%}
-        {%- set script_src = script_src ~ " " ~ config.extra.isso.endpoint_url -%}
+        {%- set connect_src = [...connect_src, config.extra.isso.endpoint_url] -%}
+        {%- set script_src = [...script_src, config.extra.isso.endpoint_url] -%}
     {%- elif giscus_enabled -%}
-        {%- set script_src = script_src ~ " " ~ " giscus.app" -%}
+        {%- set script_src = [...script_src, "giscus.app"] -%}
     {%- elif utterances_enabled -%}
-        {%- set script_src = script_src ~ " " ~ " utteranc.es" -%}
+        {%- set script_src = [...script_src, "utteranc.es"] -%}
     {%- endif -%}
 
     {%- if (mermaid_enabled and not serve_local_mermaid) or iine_enabled -%}
-        {%- set script_src = script_src ~ " " ~ " cdn.jsdelivr.net" -%}
+        {%- set script_src = [...script_src, "cdn.jsdelivr.net"] -%}
     {%- endif -%}
 
     {#- Check if a webmention system is enabled to allow the necessary domains and directives -#}
     {%- if config.extra.webmentions.enable -%}
-        {%- set connect_src = connect_src ~ " webmention.io" -%}
+        {%- set connect_src = [...connect_src, "webmention.io"] -%}
     {%- endif -%}
 
     {#- Check if iine like buttons are enabled to allow the necessary domains -#}
     {%- if iine_enabled -%}
-        {%- set connect_src = connect_src ~ " vhiweeypifbwacashxjz.supabase.co" -%}
+        {%- set connect_src = [...connect_src, "vhiweeypifbwacashxjz.supabase.co"] -%}
     {%- endif -%}
 
     {#- Append WebSocket for Zola serve mode -#}
     {%- if config.mode == "serve" -%}
-        {%- set connect_src = connect_src ~ " ws:" -%}
+        {%- set connect_src = [...connect_src, "ws:"] -%}
     {%- endif -%}
 
-    {#- Sources are only added when the directive doesn't have them yet, so a configured 'self' isn't repeated. -#}
     {%- for domain in config.extra.allowed_domains -%}
+        {%- set sources = domain.domains -%}
         {%- if domain.directive == "connect-src" -%}
-            {%- for source in domain.domains -%}
-                {%- if source not in connect_src | split(pat=" ") -%}
-                    {%- set_global connect_src = connect_src ~ " " ~ source -%}
+            {%- set_global connect_src = [...connect_src, ...sources] -%}
+        {%- elif domain.directive == "script-src" -%}
+            {%- set_global script_src = [...script_src, ...sources] -%}
+        {%- else -%}
+            {%- if domain.directive == "style-src" and (utterances_enabled or hyvortalk_enabled or mermaid_enabled) -%}
+                {%- set sources = [...sources, "'unsafe-inline'"] -%}
+            {%- elif domain.directive == "font-src" and mermaid_enabled -%}
+                {%- set sources = [...sources, "'self'"] -%}
+            {%- elif domain.directive == "frame-src" -%}
+                {%- if giscus_enabled -%}
+                    {%- set sources = [...sources, "giscus.app"] -%}
+                {%- elif utterances_enabled -%}
+                    {%- set sources = [...sources, "utteranc.es"] -%}
+                {%- elif hyvortalk_enabled -%}
+                    {%- set sources = [...sources, "talk.hyvor.com"] -%}
                 {%- endif -%}
-            {%- endfor -%}
-            {%- continue -%}
-        {%- endif -%}
-
-        {%- if domain.directive == "script-src" -%}
-            {%- for source in domain.domains -%}
-                {%- if source not in script_src | split(pat=" ") -%}
-                    {%- set_global script_src = script_src ~ " " ~ source -%}
-                {%- endif -%}
-            {%- endfor -%}
-            {%- continue -%}
-        {%- endif -%}
-
-        {#- Handle directives that are not connect-src -#}
-        {{ domain.directive }} {{ domain.domains | join(sep=' ') | safe -}}
-
-        {%- if domain.directive == "style-src" -%}
-            {%- if (utterances_enabled or hyvortalk_enabled or mermaid_enabled) and "'unsafe-inline'" not in domain.domains %} 'unsafe-inline'
             {%- endif -%}
-        {%- endif -%}
-
-        {%- if domain.directive == "font-src" -%}
-            {%- if mermaid_enabled and "'self'" not in domain.domains %} 'self'
-            {%- endif -%}
-        {%- endif -%}
-
-        {%- if domain.directive == "frame-src" -%}
-            {%- if giscus_enabled -%}
-                {%- if "giscus.app" not in domain.domains %} giscus.app{% endif -%}
-            {%- elif utterances_enabled -%}
-                {%- if "utteranc.es" not in domain.domains %} utteranc.es{% endif -%}
-            {%- elif hyvortalk_enabled -%}
-                {%- if "talk.hyvor.com" not in domain.domains %} talk.hyvor.com{% endif -%}
-            {%- endif %}
-        {%- endif -%}
-
-        {%- if not loop.last -%}
-        ;
+            ;{{ domain.directive }} {{ sources | unique | join(sep=" ") | safe }}
         {%- endif -%}
     {%- endfor -%}
-
-    {#- Insert the generated connect-src -#}
-    {{ ";" ~ connect_src }}
-
-    {#- Insert the generated script-src -#}
-    {{ ";" ~ script_src }}
-
+    ;connect-src {{ connect_src | unique | join(sep=" ") | safe -}}
+    ;script-src {{ script_src | unique | join(sep=" ") | safe }}
 {%- endif -%}">
