@@ -14,6 +14,24 @@ table {
         padding-inline: 13px;
         padding-block: 6px;
         font-size: large;
+
+        // Zola aligns Markdown table columns (`:--`, `:-:`, `--:`) with a style
+        // attribute, which the CSP's style-src blocks. Apply it from here instead.
+        // The minified HTML drops the space after the colon.
+        &[style*="text-align: left"],
+        &[style*="text-align:left"] {
+            text-align: left;
+        }
+
+        &[style*="text-align: center"],
+        &[style*="text-align:center"] {
+            text-align: center;
+        }
+
+        &[style*="text-align: right"],
+        &[style*="text-align:right"] {
+            text-align: right;
+        }
     }
 
     thead tr {
