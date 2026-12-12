@@ -36,7 +36,8 @@ function resetTheme() {
 
 // Function to switch between dark and light themes.
 function switchTheme() {
-    setTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme, newTheme !== (defaultTheme || getSystemThemePreference()));
 }
 
 // Initialize the theme switcher button.
