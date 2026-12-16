@@ -107,7 +107,7 @@ Current section extra: {% if current_section %}{{ current_section.extra | json_e
         <h1 class="p-name article-title">
             {{ page.title | markdown(inline=true) | safe }}
         </h1>
-        <a class="u-url u-uid" href="{{ page.permalink | safe }}"></a>
+        <data class="u-url u-uid" value="{{ page.permalink | safe }}"></data>
 
         <ul class="meta">
             {#- Draft indicator -#}
