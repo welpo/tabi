@@ -1,6 +1,7 @@
 {% extends "index.html" %}
 
 {% block main_content %}
+<main>
 
 {%- set title = language_strings[taxonomy.name] | default(value=taxonomy.name) -%}
 
@@ -37,4 +38,5 @@
     </ul>
 </div>
 
+</main>
 {% endblock main_content %}

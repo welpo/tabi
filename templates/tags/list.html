@@ -1,6 +1,7 @@
 {% extends "index.html" %}
 
 {% block main_content %}
+<main>
 
 {%- set title = language_strings["all_tags"] | default(value="All tags") -%}
 
@@ -37,4 +38,5 @@
     </ul>
 </div>
 
+</main>
 {% endblock main_content %}

@@ -1,6 +1,7 @@
 {% extends "index.html" %}
 
 {% block main_content %}
+<main>
 
 {#- Feed icon -#}
 {%- set generate_feed = config.generate_feeds -%}
@@ -19,4 +20,5 @@
     </li>
 </ul>
 
+</main>
 {% endblock main_content %}
