@@ -150,6 +150,6 @@ If you did, you will need to manually update the translations. You can do this b
 
 No. tabi only translates the theme's text strings. You will need to translate your content yourself.
 
-# How to show current language code on the language switcher?
+## How to show current language code on the language switcher?
 
 Add `show_selected_language_code_in_language_switcher = true` in your config extras.
