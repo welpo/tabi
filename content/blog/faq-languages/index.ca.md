@@ -1,7 +1,7 @@
 +++
 title = "Lost in Translation? Explora les capacitats multilingües de tabi"
 date = 2023-09-12
-updated = 2026-09-13
+updated = 2026-12-18
 description = "Descobreix com tabi t'ajuda a connectar amb una audiència global gràcies a les seves funcions multilingües. Aprèn a canviar la llengua per defecte, afegir més llengües i aportar les teves pròpies traduccions."
 
 [taxonomies]
@@ -90,6 +90,20 @@ title = "El meu web"
 ```
 
 En cada secció de llengua pots establir altres variables com `taxonomies`, `description`… Consulta la [documentació de suport multilingüe de Zola](https://www.getzola.org/documentation/content/multilingual/) per a més informació.
+
+## Puc escriure una sola publicació en una altra llengua?
+
+Sí. Si una pàgina està escrita en una llengua diferent de la resta del teu lloc (per exemple, una publicació en neerlandès en un blog en anglès), estableix-ne la llengua al front matter de la pàgina:
+
+```toml,hl_lines=02-03
+title = "Een Nederlandse post"
+[extra]
+lang = "nl"
+```
+
+Així tabi indica als navegadors, lectors de pantalla, cercadors i lectors de feeds que la pàgina està en neerlandès, i n'ajusta la direcció del text (amb `lang = "ar"` es mostra de dreta a esquerra). No cal afegir la llengua a `config.toml`.
+
+A diferència d'una traducció, la pàgina es queda a la mateixa secció, feed i pàgines d'etiquetes que la resta de publicacions, i la interfície de tabi (menú, dates…) es manté en la llengua del teu lloc.
 
 ## Què són aquests codis de dues lletres?
 

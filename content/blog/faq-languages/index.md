@@ -1,7 +1,7 @@
 +++
 title = "Lost in Translation? Not with tabi's Multilingual Capabilities"
 date = 2023-09-12
-updated = 2026-09-13
+updated = 2026-12-18
 description = "Master the art of serving a global audience through tabi's built-in multilingual features. Learn how to change the default language, add multilingual support, and contribute your own translations."
 
 [taxonomies]
@@ -91,6 +91,20 @@ title = "Mi web"
 ```
 
 On each language's section, you can set other variables like `taxonomies`, `description`, whether to generate a feed… Refer to Zola's [multilingual support documentation](https://www.getzola.org/documentation/content/multilingual/) for more information.
+
+## Can I write a single post in another language?
+
+Yes. If a page is written in a different language than the rest of your site (for example, a Dutch post on an English blog), set its language in the page's front matter:
+
+```toml,hl_lines=02-03
+title = "Een Nederlandse post"
+[extra]
+lang = "nl"
+```
+
+tabi then tells browsers, screen readers, search engines and feed readers that the page is in Dutch, and sets its text direction (`lang = "ar"` makes it right-to-left). You don't need to add the language to `config.toml`.
+
+Unlike a translation, the page stays in the same section, feed and tag pages as your other posts, and tabi's interface (menu, dates…) stays in your site's language.
 
 ## What are these two letter codes?
 
