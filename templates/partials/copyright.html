@@ -30,7 +30,7 @@
     {% set author = config.author or "" %}
     {% set title = config.title or "" %}
 
-    {# Render the copyright notice, replacing the variables #}
+    {# Render the copyright notice, replacing the variables. It's rendered inline, since <small> only allows inline content. #}
     {% set current_year = now() | date(format="%Y") %}
-    <p>{{ copyright | replace(from="$AUTHOR", to=author) | replace(from="$TITLE", to=title) | replace(from="$CURRENT_YEAR", to=current_year) | replace(from="$SEPARATOR", to=separator) | markdown | safe }}</p>
+    <p><small>{{ copyright | replace(from="$AUTHOR", to=author) | replace(from="$TITLE", to=title) | replace(from="$CURRENT_YEAR", to=current_year) | replace(from="$SEPARATOR", to=separator) | markdown(inline=true) | safe }}</small></p>
 {%- endif -%}

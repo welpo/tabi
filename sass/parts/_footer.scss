@@ -13,6 +13,13 @@ footer {
     p {
         margin: 0;
     }
+
+    // Keep the line height of the smaller text in the copyright notice and
+    // footer menu, which have <small> inside them rather than around them.
+    p > small,
+    li > small {
+        display: block;
+    }
 }
 
 footer section {
