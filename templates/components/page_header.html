@@ -1,4 +1,4 @@
-{% component page_header(title: string, @config: map, @lang: string, @term = {}, show_feed_icon = false) %}
+{% component page_header(title: string, @config: map, @lang: string, @term = {}, show_feed_icon = false, heading_level = 1) %}
 
 {%- set rel_attributes %}{{< rel_attributes />}}{% endset -%}
 {%- set rel_attributes = rel_attributes | trim -%}
@@ -6,7 +6,7 @@
 {%- set blank_target %}{{< target_attribute new_tab={config.markdown.external_links_target_blank} />}}{% endset -%}
 {%- set blank_target = blank_target | trim -%}
 
-<h1 class="title-container section-title bottom-divider">
+<h{{ heading_level }} class="title-container section-title bottom-divider">
     {{ title -}}
     {% if show_feed_icon %}
         {%- set feed_url = config.feed_filenames[0] -%}
@@ -15,6 +15,6 @@
             <img loading="lazy" decoding="async" alt="feed" title="feed" src="{{ get_url(path='/social_icons/' ~ feed_icon | trim ~ '.svg') }}">
         </a>
     {% endif %}
-</h1>
+</h{{ heading_level }}>
 
 {% endcomponent page_header %}

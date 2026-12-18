@@ -3,7 +3,9 @@
     {%- if projects_section -%}
         <div id="featured-projects" class="list">
             {%- set featured_projects_title = language_strings["featured_projects"] | default(value="Featured projects") -%}
-            {{< page_header title={featured_projects_title} />}}
+            {#- Below the home banner, whose title is the page's <h1>, this title is an <h2>. -#}
+            {%- set heading_level = 1 -%}{%- if section?.extra?.header -%}{%- set heading_level = 2 -%}{%- endif -%}
+            {{< page_header title={featured_projects_title} heading_level={heading_level} />}}
         </div>
         {%- set show_pages = projects_section.pages -%}
         {%- set max_projects = section?.extra?.max_projects | default(value=3) -%}
