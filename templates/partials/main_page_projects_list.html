@@ -1,11 +1,11 @@
 {#- section.html sets this, so the page has one <h1>. -#}
-{%- if not projects_heading_level is defined -%}{%- set projects_heading_level = 1 -%}{%- endif -%}
+{%- if not list_heading_level is defined -%}{%- set list_heading_level = 1 -%}{%- endif -%}
 {% if section?.extra?.projects_path %}
     {%- set projects_section = get_section(path=section?.extra?.projects_path) -%}
     {%- if projects_section -%}
         <div id="featured-projects" class="list">
             {%- set featured_projects_title = language_strings["featured_projects"] | default(value="Featured projects") -%}
-            {{< page_header title={featured_projects_title} heading_level={projects_heading_level} />}}
+            {{< page_header title={featured_projects_title} heading_level={list_heading_level} />}}
         </div>
         {%- set show_pages = projects_section.pages -%}
         {%- set max_projects = section?.extra?.max_projects | default(value=3) -%}

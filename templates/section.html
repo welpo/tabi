@@ -23,10 +23,24 @@
     {%- set more_than_one_section_shown = true -%}
 {%- endif -%}
 
+{#- The page has one <h1>: the banner's title, one in the section's own content or, on the home
+page, the site's name, visually hidden. The posts and projects lists are equal sections below
+it, so their titles are <h2>s. Without any of these, such as on blog/, the list's title is the
+page's <h1>. -#}
+{%- set has_own_h1 = section?.extra?.header or (section.content is containing(pat="<h1")) -%}
+{%- set hidden_h1 = is_root_section and not has_own_h1 and config.title -%}
+{%- set list_heading_level = 1 -%}
+{%- if has_own_h1 or hidden_h1 -%}
+    {%- set list_heading_level = 2 -%}
+{%- endif -%}
+
 <main {% if more_than_one_section_shown %}class="{{ first_section }}-first"{% endif %}>
 {%- if config.extra.hcard %}
     {%- include "partials/hcard.html" -%}
 {% endif -%}
+{%- if hidden_h1 %}
+    <h1 class="visually-hidden">{{ config.title }}</h1>
+{%- endif %}
 {%- if section?.extra?.header %}
     {%- include "partials/home_banner.html" -%}
 {%- elif section.content -%}
@@ -44,19 +58,6 @@
 {% else -%}
     {% set path = section.path %}
 {% endif -%}
-
-{#- The page has one <h1>: the banner's title or, without the banner, the title of the first
-list shown below. The other list titles are <h2>s. -#}
-{%- set posts_shown = paginator or section?.extra?.section_path -%}
-{%- set projects_first = section?.extra?.projects_path and (show_projects_first or not posts_shown) -%}
-{%- set posts_heading_level = 1 -%}
-{%- set projects_heading_level = 2 -%}
-{%- if section?.extra?.header -%}
-    {%- set posts_heading_level = 2 -%}
-{%- elif projects_first -%}
-    {%- set posts_heading_level = 2 -%}
-    {%- set projects_heading_level = 1 -%}
-{%- endif -%}
 
 {%- if show_projects_first -%}
     {%- include "partials/main_page_projects_list.html" -%}
