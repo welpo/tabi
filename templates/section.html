@@ -45,6 +45,19 @@
     {% set path = section.path %}
 {% endif -%}
 
+{#- The page has one <h1>: the banner's title or, without the banner, the title of the first
+list shown below. The other list titles are <h2>s. -#}
+{%- set posts_shown = paginator or section?.extra?.section_path -%}
+{%- set projects_first = section?.extra?.projects_path and (show_projects_first or not posts_shown) -%}
+{%- set posts_heading_level = 1 -%}
+{%- set projects_heading_level = 2 -%}
+{%- if section?.extra?.header -%}
+    {%- set posts_heading_level = 2 -%}
+{%- elif projects_first -%}
+    {%- set posts_heading_level = 2 -%}
+    {%- set projects_heading_level = 1 -%}
+{%- endif -%}
+
 {%- if show_projects_first -%}
     {%- include "partials/main_page_projects_list.html" -%}
     {%- include "partials/main_page_posts_list.html" -%}
