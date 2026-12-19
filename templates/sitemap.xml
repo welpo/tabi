@@ -1,12 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet href="{{ get_url(path='/sitemap_style.xsl', trailing_slash=false) | safe }}" type="text/xsl"?>
+{#- Leave out the pages that partials/header.html asks search engines not to index. -#}
+{%- set noindex_page_types = config.extra.noindex_page_types | default(value=[]) -%}
+{#- Permalinks of the taxonomy lists to leave out (e.g. /tags/), and of the taxonomies whose terms to leave out (e.g. /tags/rust/). -#}
+{%- set noindex_lists = [] -%}
+{%- set noindex_term_prefixes = [] -%}
+{%- set taxonomies_by_lang = [[config.default_language, config.taxonomies]] -%}
+{%- for code, language in config.languages -%}
+    {%- set_global taxonomies_by_lang = [...taxonomies_by_lang, [code, language.taxonomies]] -%}
+{%- endfor -%}
+{%- for lang_taxonomies in taxonomies_by_lang -%}
+    {%- for taxonomy in lang_taxonomies[1] -%}
+        {%- set noindex_list = "taxonomy_list" in noindex_page_types or (taxonomy.name ~ "/list") in noindex_page_types -%}
+        {%- set noindex_terms = "taxonomy_single" in noindex_page_types or (taxonomy.name ~ "/single") in noindex_page_types -%}
+        {%- if noindex_list or noindex_terms -%}
+            {%- set taxonomy_permalink = get_taxonomy(kind=taxonomy.name, lang=lang_taxonomies[0]) -%}
+            {%- set taxonomy_permalink = taxonomy_permalink.permalink -%}
+            {%- if noindex_list -%}{%- set_global noindex_lists = [...noindex_lists, taxonomy_permalink] -%}{%- endif -%}
+            {%- if noindex_terms -%}{%- set_global noindex_term_prefixes = [...noindex_term_prefixes, taxonomy_permalink] -%}{%- endif -%}
+        {%- endif -%}
+    {%- endfor -%}
+{%- endfor -%}
+{#- Permalinks of the sections with `noindex = true`, whose paginated pages (e.g. /blog/page/2/) are left out too. Entries are sorted by permalink, so a section comes before its paginated pages. -#}
+{%- set noindex_sections = [] %}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     {%- for sitemap_entry in entries %}
+    {%- set permalink = sitemap_entry.permalink -%}
+    {%- set_global exclude = permalink in noindex_lists -%}
+    {%- if sitemap_entry.extra?.noindex -%}
+        {%- set_global exclude = true -%}
+        {%- set_global noindex_sections = [...noindex_sections, permalink] -%}
+    {%- elif sitemap_entry.extra is none -%}
+        {#- A taxonomy page, or a paginated page of a section or term: Zola gives them no `extra`. -#}
+        {%- for prefix in noindex_term_prefixes -%}
+            {%- if permalink is starting_with(pat=prefix) and permalink != prefix -%}{%- set_global exclude = true -%}{%- endif -%}
+        {%- endfor -%}
+        {%- for prefix in noindex_sections -%}
+            {%- if permalink is starting_with(pat=prefix) and permalink | replace(from=prefix, to="") is matching(pat="^[^/]+/[0-9]+/$") -%}{%- set_global exclude = true -%}{%- endif -%}
+        {%- endfor -%}
+    {%- endif -%}
+    {%- if not exclude %}
     <url>
-        <loc>{{ sitemap_entry.permalink | escape_xml | safe }}</loc>
+        <loc>{{ permalink | escape_xml | safe }}</loc>
         {%- if sitemap_entry.updated %}
         <lastmod>{{ sitemap_entry.updated }}</lastmod>
         {%- endif %}
     </url>
+    {%- endif %}
     {%- endfor %}
 </urlset>

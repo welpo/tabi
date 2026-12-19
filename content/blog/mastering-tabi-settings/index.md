@@ -560,6 +560,30 @@ For example, if you set `base_canonical_url = "https://example.com"`, the canoni
 
 **Note**: to ensure that the canonical URL is correct, it's probably best to set `canonical_url` individually for each page.
 
+### Hiding Pages from Search Engines
+
+| Page | Section | `config.toml` | Follows Hierarchy | Requires JavaScript |
+|:----:|:-------:|:-------------:|:-----------------:|:-------------------:|
+|  ✅  |   ✅    |      ✅       |         ❌        |         ❌          |
+
+To ask search engines not to show a page in their results, set `noindex = true` in the `[extra]` section of its front matter. tabi adds a `noindex` robots meta tag to the page and leaves it out of the sitemap. Search engines still follow the page's links.
+
+On a section, `noindex = true` applies to the section's own page (and its paginated pages, like `/blog/page/2/`), not to the pages in it.
+
+Taxonomy pages have no front matter, so you choose them by type with `noindex_page_types` in `config.toml`:
+
+```toml
+[extra]
+noindex_page_types = ["taxonomy_list", "taxonomy_single"]
+```
+
+- `taxonomy_list`: the list of a taxonomy's terms, such as `/tags/`.
+- `taxonomy_single`: a term's page, such as `/tags/rust/`.
+
+They're named after the templates Zola renders these pages with (`taxonomy_list.html` and `taxonomy_single.html`). For the pages of one taxonomy only, use its name: `tags/list` and `tags/single`.
+
+Search engines have to crawl a page to see its `noindex` tag, so don't also block it in `robots.txt`.
+
 ### Social media cards
 
 | Page | Section | `config.toml` | Follows Hierarchy | Requires JavaScript |

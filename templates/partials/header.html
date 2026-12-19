@@ -104,7 +104,16 @@
         <meta property="og:description" content="{{ config.description }}" />
     {%- endif %}
 
-    {% if is_404 %}
+    {#- Pages search engines shouldn't index: the 404 page, pages and sections with `noindex = true`,
+    and the taxonomy pages chosen in `noindex_page_types`. sitemap.xml leaves the same pages out. -#}
+    {%- set noindex_page_types = config.extra.noindex_page_types | default(value=[]) -%}
+    {%- set noindex = is_404 or page?.extra?.noindex or section?.extra?.noindex -%}
+    {%- if term?.name -%}
+        {%- set noindex = noindex or "taxonomy_single" in noindex_page_types or (taxonomy.name ~ "/single") in noindex_page_types -%}
+    {%- elif taxonomy?.name -%}
+        {%- set noindex = noindex or "taxonomy_list" in noindex_page_types or (taxonomy.name ~ "/list") in noindex_page_types -%}
+    {%- endif %}
+    {% if noindex %}
         <meta name="robots" content="noindex, follow" />
     {% endif %}
 
