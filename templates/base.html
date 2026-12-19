@@ -13,6 +13,8 @@ This variable will hold all the text strings for the language #}
 {%- if not term is defined -%}{%- set term = {} -%}{%- endif -%}
 {%- if not taxonomy is defined -%}{%- set taxonomy = {} -%}{%- endif -%}
 {%- if not paginator is defined -%}{%- set paginator = {} -%}{%- endif -%}
+{#- Zola renders 404.html without a current_path, and every other page with one. -#}
+{%- set is_404 = not current_path is defined -%}
 
 {%- set force_codeblock_ltr_value %}{{< evaluate_setting_priority setting="force_codeblock_ltr" default_global_value="true" />}}{% endset -%}
 <!DOCTYPE html>
