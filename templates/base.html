@@ -13,6 +13,8 @@ This variable will hold all the text strings for the language #}
 {%- if not term is defined -%}{%- set term = {} -%}{%- endif -%}
 {%- if not taxonomy is defined -%}{%- set taxonomy = {} -%}{%- endif -%}
 {%- if not paginator is defined -%}{%- set paginator = {} -%}{%- endif -%}
+{#- Zola renders 404.html without a current_path, and every other page with one. -#}
+{%- set is_404 = not current_path is defined -%}
 {#- A page can declare the language of its content with `extra.lang`, e.g. a Dutch post on an
 English site. It only sets the document's language and direction; the interface keeps `lang`. -#}
 {%- set document_lang = page?.extra?.lang | default(value=lang) -%}

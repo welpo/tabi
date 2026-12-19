@@ -19,7 +19,7 @@
                     {%- if should_show_feed -%}
                     <li>
                         <a class="nav-links no-hover-padding social" rel="{{ rel_attributes }}" {{ blank_target }} href="{{ get_url(path=feed_url, lang=lang, trailing_slash=false) | safe }}">
-                        <img loading="lazy" alt="feed" title="feed" src="{{ get_url(path='/social_icons/' ~ feed_icon_name ~ '.svg') }}">
+                        <img loading="lazy" decoding="async" alt="feed" title="feed" src="{{ get_url(path='/social_icons/' ~ feed_icon_name ~ '.svg') }}">
                         </a>
                     </li>
                     {%- endif -%}
@@ -46,7 +46,7 @@
                             {%- else -%}
                                 <a class="nav-links no-hover-padding social" href="mailto:{{ config.extra.email | safe }}">
                             {%- endif -%}
-                                <img loading="lazy" alt="email" title="email" src="{{ get_url(path='social_icons/email.svg') }}">
+                                <img loading="lazy" decoding="async" alt="email" title="email" src="{{ get_url(path='social_icons/email.svg') }}">
                             </a>
                         </li>
                     {%- endif -%}
@@ -55,7 +55,7 @@
                         {% for social in config.extra.socials %}
                             <li>
                                 <a class="nav-links no-hover-padding social" rel="{{ rel_attributes }} me" {{ blank_target }} href="{{ social.url | safe }}">
-                                    <img loading="lazy" alt="{{ social.name }}" title="{{ social.name }}" src="{{ get_url(path='social_icons/' ~ social.icon ~ '.svg') }}">
+                                    <img loading="lazy" decoding="async" alt="{{ social.name }}" title="{{ social.name }}" src="{{ get_url(path='social_icons/' ~ social.icon ~ '.svg') }}">
                                 </a>
                             </li>
                         {% endfor %}
@@ -64,41 +64,41 @@
             {% endif %}
         </nav>
 
-        {# Footer menu #}
+        {# Footer menu. <small> only allows inline content, so it goes inside each item. #}
         <nav class="nav-navs">
             {%- if config.extra.footer_menu %}
-                <small>
-                    <ul>
-                        {% for menu in config.extra.footer_menu %}
-                        <li>
-                            {%- set trailing_slash = menu.trailing_slash | default(value=true) -%}
+                <ul>
+                    {% for menu in config.extra.footer_menu %}
+                    <li>
+                        {%- set trailing_slash = menu.trailing_slash | default(value=true) -%}
 
-                            {%- if menu.url == "sitemap.xml" -%}
-                                {%- set url = get_url(path=menu.url, trailing_slash=trailing_slash) -%}
-                            {%- elif menu.url is starting_with(pat="http") -%}
-                                {%- if menu.trailing_slash -%}
-                                    {%- set url = menu.url ~ "/" -%}
-                                {%- else -%}
-                                    {%- set url = menu.url -%}
-                                {%- endif -%}
+                        {%- if menu.url == "sitemap.xml" -%}
+                            {%- set url = get_url(path=menu.url, trailing_slash=trailing_slash) -%}
+                        {%- elif menu.url is starting_with(pat="http") -%}
+                            {%- if menu.trailing_slash -%}
+                                {%- set url = menu.url ~ "/" -%}
                             {%- else -%}
-                                {%- set url = get_url(path=menu.url, lang=lang, trailing_slash=trailing_slash) -%}
+                                {%- set url = menu.url -%}
                             {%- endif -%}
+                        {%- else -%}
+                            {%- set url = get_url(path=menu.url, lang=lang, trailing_slash=trailing_slash) -%}
+                        {%- endif -%}
 
+                        <small>
                             <a class="nav-links no-hover-padding" href="{{ url }}">
                                 {{< translate key={menu.name} default={menu.name} />}}
                             </a>
-                        </li>
-                    {% endfor %}
-                    </ul>
-                </small>
+                        </small>
+                    </li>
+                {% endfor %}
+                </ul>
         {% endif %}
         </nav>
 
         <div class="credits">
-            <small>
-                {% include "partials/copyright.html" %}
+            {% include "partials/copyright.html" %}
 
+            <small>
                 {# Shows "Powered by Zola & tabi" notice #}
                 {{< translate key="powered_by" default="Powered by" />}}
                 <a rel="{{ rel_attributes }}" {{ blank_target }} href="https://www.getzola.org">Zola</a>
