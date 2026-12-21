@@ -1,10 +1,12 @@
 {#- Define the optional contexts used by this shared partial. -#}
 {%- if not extra_section is defined -%}{%- set extra_section = {} -%}{%- endif -%}
 {%- if not is_root_section is defined -%}{%- set is_root_section = false -%}{%- endif -%}
+{#- section.html sets this, so the page has one <h1>. -#}
+{%- if not list_heading_level is defined -%}{%- set list_heading_level = 1 -%}{%- endif -%}
 {%- if paginator or extra_section -%}
     <div id="posts-list">
         <div>
-            {{< page_header title={section.title} />}}
+            {{< page_header title={section.title} heading_level={list_heading_level} />}}
         </div>
 
         {# Check if both paginate_by and section_path are set #}
