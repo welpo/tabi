@@ -109,7 +109,7 @@
     {% endif %}
 
     <meta property="og:title" content="{{ page.title or config.title }}" />
-    <meta property="og:type" content="{% if section and section.relative_path is starting_with(pat="_index.") %}website{% else %}article{% endif %}" />
+    <meta property="og:type" content="{% if page?.date %}article{% else %}website{% endif %}" />
 
     {# Image for social media sharing #}
     {%- include "partials/social_media_images.html" -%}
