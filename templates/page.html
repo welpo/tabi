@@ -143,10 +143,6 @@ Current section extra: {% if current_section %}{{ current_section.extra | json_e
                 {%- set previous_visible = true -%}
             {%- endif -%}
 
-            {%- if config.extra.hcard and config.extra.hcard.enable and ( not author_list or author_list is containing(pat=config.author)) -%}
-                {% include "partials/hcard_small.html" %}
-            {%- endif -%}
-
             {%- set separator_with_class = "<span class='separator' aria-hidden='true'>" ~ separator ~ "</span>"-%}
 
             {#- Date -#}
@@ -196,6 +192,11 @@ Current section extra: {% if current_section %}{{ current_section.extra | json_e
                 {%- endif -%}
             {% endif %}
         </ul>
+
+        {#- The h-card is a <span>, which isn't allowed inside the <ul>. -#}
+        {%- if config.extra.hcard and config.extra.hcard.enable and ( not author_list or author_list is containing(pat=config.author)) -%}
+            {% include "partials/hcard_small.html" %}
+        {%- endif -%}
 
         {#- A page is part of a series if one of the sections above (whether it is transparent or not) has the `extra.series` parameter set to true. -#}
         {#- As a series might be a transparent section in order to mix up its articles with those of the section just above or the root, -#}
