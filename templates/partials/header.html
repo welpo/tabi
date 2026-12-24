@@ -175,6 +175,17 @@
         {%- endif -%}
     {%- endif -%}
 
+    {# Link to the webmention endpoint at webmention.io. Pages only, with the condition page.html uses to show webmentions.
+       Whether the page's template shows them isn't known here, so pages on other templates get the link too. #}
+    {%- if page -%}
+        {%- set global_webmentions_enabled = config.extra.webmentions.enable | default(value=false) -%}
+        {%- set page_webmentions_enabled = page?.extra?.webmentions | default(value=global_webmentions_enabled) -%}
+        {%- set webmentions_enabled = global_webmentions_enabled and page_webmentions_enabled != false or page_webmentions_enabled == true -%}
+        {%- if webmentions_enabled %}
+            <link rel="webmention" href="https://webmention.io/{{ config.extra.webmentions.domain }}/webmention" />
+        {%- endif -%}
+    {%- endif -%}
+
     {# Users can optionally provide this template to add content to the head element. #}
     {% include "tabi/extend_head.html" %}
 </head>
