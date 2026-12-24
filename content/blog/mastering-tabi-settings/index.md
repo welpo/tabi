@@ -1,7 +1,7 @@
 +++
 title = "Mastering tabi Settings: A Comprehensive Guide"
 date = 2023-09-18
-updated = 2026-09-13
+updated = 2026-12-24
 description = "Discover the many ways you can customise your tabi site."
 
 [taxonomies]
@@ -584,6 +584,20 @@ Since it follows the [hierarchy](#settings-hierarchy), if it's not set on a page
 
 {{< admonition type="tip" title="PROTIP" text="Automate their creation with a [script](https://github.com/welpo/osc.garden/blob/main/static/code/social-cards-zola): [Automating Link Previews for Zola Sites](https://osc.garden/blog/automating-social-media-cards-zola/)." />}}
 
+### Profile page
+
+| Page | Section | `config.toml` | Follows Hierarchy | Requires JavaScript |
+|:----:|:-------:|:-------------:|:-----------------:|:-------------------:|
+|  ❌  |   ❌    |      ✅       |         ❌        |         ❌          |
+
+Set `profile_page` to the content path of the page that describes you, such as your about page:
+
+```toml
+profile_page = "pages/about/index.md"
+```
+
+That page gets `og:type` set to `profile`, with `profile:first_name`, `profile:last_name` and `profile:username` taken from `p_given_name`, `p_family_name` and `p_nickname` in `[extra.hcard]` (each only when set). Dated pages such as posts get `og:type` set to `article`, with `article:published_time`, `article:modified_time` (when the page has an `updated` date), `article:section` and `article:tag` (from the tags), and `article:author`, which links to the profile page when `profile_page` is set. The path must point to an existing page; otherwise the build fails.
+
 ### Fediverse Creator
 
 | Page | Section | `config.toml` | Follows Hierarchy | Requires JavaScript |
@@ -1077,6 +1091,8 @@ To disable the h-card, set `enable = false` in the `[extra.hcard]` section of `c
 The default h-card includes your name, website url and social media links.
 
 You can set a profile picture and a small bio with the `avatar` and `biography` settings.
+
+The `p_given_name` and `p_family_name` settings (for example `p_given_name = "John"`) set your first and last name. They are also used for `profile:first_name` and `profile:last_name` on the [profile page](#profile-page).
 
 All other [h-card properties](https://microformats.org/wiki/h-card#Properties) can be added by listing them under the `[extra.hcard]`section of the config file. Simply replace all `-` characters by `_`.
 
