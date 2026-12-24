@@ -1,0 +1,169 @@
+{#- Structured data (JSON-LD, https://schema.org): what each page is, and who wrote it.
+One block per page:
+- a page with a date (a post): a BlogPosting;
+- each language's home page: the WebSite and the author (a Person), as a @graph;
+- the page set in `profile_page`: a ProfilePage about the author, or a WebPage without a Person;
+- any other page: a WebPage, or the schema.org type in its `[extra] schema_type`;
+- a section, the list of a taxonomy and each of its terms: a CollectionPage.
+The 404 page gets none.
+
+The author is named by `full_name` in `[extra.hcard]`, else by `author`; without a name there
+is no Person. `p_given_name`, `p_family_name` and `homepage` in `[extra.hcard]` are used when
+set, `author` is the alternateName when it differs from the name, and every `socials` URL that
+starts with "http" goes in `sameAs`. A page's `authors` replace the author on that page.
+
+Every value goes through json_encode, and each "<" goes out as \u003c (the same JSON), so a
+"</script>" in a title can't end the script early. -#}
+{%- if not is_404 -%}
+    {%- set hcard = config.extra.hcard | default(value={}) -%}
+    {%- set site_url = get_url(path="/", trailing_slash=true) -%}
+    {%- set home_url = get_url(path="/", lang=lang, trailing_slash=true) -%}
+    {%- set person_id = site_url ~ "#person" -%}
+    {%- set website_id = home_url ~ "#website" -%}
+    {%- set person_name = hcard.full_name | default(value="") or config.author | default(value="") -%}
+    {%- set person_url = hcard.homepage | default(value="") or site_url -%}
+    {%- set profile_page = config.extra.profile_page | default(value="") -%}
+    {%- set is_profile_page = profile_page and page?.relative_path == profile_page -%}
+    {%- set is_home = section and section.relative_path is starting_with(pat="_index.") -%}
+    {%- set is_post = page?.date and not is_profile_page -%}
+    {#- The name is the og:title, when header.html sets one. -#}
+    {%- set page_name = og_title | default(value=page?.title or section?.title or term?.name or config.title) -%}
+    {%- set page_description = page?.description or section?.description -%}
+    {%- set tags = page?.taxonomies?.tags | default(value=[]) -%}
+
+    {%- set same_as = [] -%}
+    {%- for social in config.extra.socials | default(value=[]) -%}
+        {%- if social.url is starting_with(pat="http") -%}
+            {%- set_global same_as = [...same_as, social.url] -%}
+        {%- endif -%}
+    {%- endfor -%}
+
+    {%- set person %}{
+        "@type": "Person",
+        "@id": {{ person_id | json_encode | safe }},
+        "name": {{ person_name | json_encode | safe }},
+        {%- if hcard.p_given_name %}
+        "givenName": {{ hcard.p_given_name | json_encode | safe }},
+        {%- endif %}
+        {%- if hcard.p_family_name %}
+        "familyName": {{ hcard.p_family_name | json_encode | safe }},
+        {%- endif %}
+        {%- if config.author and config.author != person_name %}
+        "alternateName": {{ config.author | json_encode | safe }},
+        {%- endif %}
+        {%- if same_as | length > 0 %}
+        "sameAs": {{ same_as | json_encode | safe }},
+        {%- endif %}
+        "url": {{ person_url | json_encode | safe }}
+    }{% endset -%}
+    {%- set person_ref %}{"@type": "Person", "@id": {{ person_id | json_encode | safe }}, "name": {{ person_name | json_encode | safe }}, "url": {{ person_url | json_encode | safe }}}{% endset -%}
+
+    {#- A page's `authors`, when set, else the Person. An author with the Person's name is the Person. -#}
+    {%- set authors = page?.authors | default(value=[]) -%}
+    {%- set author_json -%}
+        {%- if authors | length > 0 -%}
+            [{%- for name in authors -%}
+                {%- if not loop.first %}, {% endif -%}
+                {%- if person_name and (name == person_name or name == config.author) -%}
+                    {{ person_ref | safe }}
+                {%- else -%}
+                    {"@type": "Person", "name": {{ name | json_encode | safe }}}
+                {%- endif -%}
+            {%- endfor -%}]
+        {%- elif person_name -%}
+            {{ person_ref | safe }}
+        {%- endif -%}
+    {%- endset -%}
+
+    {%- set website %}{"@type": "WebSite", "@id": {{ website_id | json_encode | safe }}, "name": {{ config.title | json_encode | safe }}, "url": {{ home_url | json_encode | safe }}}{% endset -%}
+
+    {%- set json_ld %}
+    {%- if is_post %}
+        {#- The same image as og:image. -#}
+        {%- set card_path %}{% include "partials/social_media_card_path.html" %}{% endset -%}
+        {%- set card_path = card_path | trim %}
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        {%- if page.title %}
+        "headline": {{ page.title | json_encode | safe }},
+        {%- endif %}
+        "datePublished": {{ page.date | json_encode | safe }},
+        {%- if page.updated %}
+        "dateModified": {{ page.updated | json_encode | safe }},
+        {%- endif %}
+        {%- if page.description %}
+        "description": {{ page.description | json_encode | safe }},
+        {%- endif %}
+        {%- if card_path %}
+        "image": {{ get_url(path=card_path, cachebust=true) | json_encode | safe }},
+        {%- endif %}
+        {%- if tags | length > 0 %}
+        "articleSection": {{ tags | first | json_encode | safe }},
+        "keywords": {{ tags | json_encode | safe }},
+        {%- endif %}
+        {%- if author_json %}
+        "author": {{ author_json | safe }},
+        {%- endif %}
+        {%- if person_name %}
+        "publisher": {{ person_ref | safe }},
+        {%- endif %}
+        "inLanguage": {{ lang | json_encode | safe }},
+        "url": {{ page.permalink | json_encode | safe }},
+        "mainEntityOfPage": {{ page.permalink | json_encode | safe }}
+    }
+    {%- elif is_home %}
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": {{ website_id | json_encode | safe }},
+                "url": {{ home_url | json_encode | safe }},
+                "name": {{ config.title | json_encode | safe }},
+                {%- if person_name %}
+                "publisher": {"@id": {{ person_id | json_encode | safe }}},
+                {%- endif %}
+                "inLanguage": {{ lang | json_encode | safe }}
+            }
+            {%- if person_name %},
+            {{ person | safe }}
+            {%- endif %}
+        ]
+    }
+    {%- else %}
+        {%- if is_profile_page and person_name -%}
+            {%- set page_type = "ProfilePage" -%}
+        {%- elif is_profile_page -%}
+            {#- Without a name there's no Person for a ProfilePage to be about. -#}
+            {%- set page_type = "WebPage" -%}
+        {%- elif page?.relative_path -%}
+            {%- set page_type = page.extra.schema_type | default(value="WebPage") -%}
+        {%- else -%}
+            {#- A section, or a taxonomy page. current_url is the page's own URL on paginated lists. -#}
+            {%- set page_type = "CollectionPage" -%}
+        {%- endif %}
+    {
+        "@context": "https://schema.org",
+        "@type": {{ page_type | json_encode | safe }},
+        "@id": {{ current_url | json_encode | safe }},
+        "url": {{ current_url | json_encode | safe }},
+        "name": {{ page_name | json_encode | safe }},
+        {%- if page_description %}
+        "description": {{ page_description | json_encode | safe }},
+        {%- endif %}
+        {%- if page?.updated %}
+        "dateModified": {{ page.updated | json_encode | safe }},
+        {%- endif %}
+        {%- if is_profile_page and person_name %}
+        "mainEntity": {{ person | safe }},
+        {%- elif page?.relative_path and author_json %}
+        "author": {{ author_json | safe }},
+        {%- endif %}
+        "inLanguage": {{ lang | json_encode | safe }},
+        "isPartOf": {{ website | safe }}
+    }
+    {%- endif %}
+    {%- endset %}
+    <script type="application/ld+json">{{ json_ld | trim | replace(from="<", to="\\u003c") | safe }}</script>
+{%- endif -%}

@@ -1,7 +1,7 @@
 +++
 title = "Mastering tabi Settings: A Comprehensive Guide"
 date = 2023-09-18
-updated = 2026-09-13
+updated = 2026-12-24
 description = "Discover the many ways you can customise your tabi site."
 
 [taxonomies]
@@ -597,6 +597,32 @@ fediverse_creator = { handle = "username", domain = "example.com" }
 ```
 
 This adds metadata to your HTML, allowing Mastodon to display the author's fediverse profile when your content is shared.
+
+### Structured Data (JSON-LD)
+
+Every page except the 404 page gets [structured data](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data) in JSON-LD, which tells search engines what the page is:
+
+- Pages with a `date` (posts) are a `BlogPosting`, with their title, dates, description, tags, social media card and author.
+- Each language's home page describes the site (`WebSite`) and you (`Person`).
+- Sections, the tags list and each tag's page are a `CollectionPage`.
+- Other pages are a `WebPage`.
+
+You are named by `full_name` in [`[extra.hcard]`](#representative-h-card), or by `author` when it's not set. Your first and last name (`p_given_name`, `p_family_name`) from `[extra.hcard]` are added when set, and so are the links in [`socials`](#social-media-icons) that start with `http`. Your URL is `homepage` from `[extra.hcard]`, else the site's URL. Without a name, there is no `Person`. On a page with `authors` in its front matter, those are the authors.
+
+#### Page Type
+
+| Page | Section | `config.toml` | Follows Hierarchy | Requires JavaScript |
+|:----:|:-------:|:-------------:|:-----------------:|:-------------------:|
+|  ✅  |   ❌    |      ❌       |         ❌        |         ❌          |
+
+To give a page a more specific [schema.org type](https://schema.org/WebPage), such as `AboutPage` or `ContactPage`, set `schema_type` in its front matter:
+
+```toml
+[extra]
+schema_type = "AboutPage"
+```
+
+`schema_type` is ignored on pages with a `date`, which are always a `BlogPosting`, and on the profile page (`profile_page`).
 
 ---
 
