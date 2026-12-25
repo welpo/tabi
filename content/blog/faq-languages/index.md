@@ -1,7 +1,7 @@
 +++
 title = "Lost in Translation? Not with tabi's Multilingual Capabilities"
 date = 2023-09-12
-updated = 2026-12-18
+updated = 2026-12-25
 description = "Master the art of serving a global audience through tabi's built-in multilingual features. Learn how to change the default language, add multilingual support, and contribute your own translations."
 
 [taxonomies]
@@ -105,6 +105,8 @@ lang = "nl"
 tabi then tells browsers, screen readers, search engines and feed readers that the page is in Dutch, and sets its text direction (`lang = "ar"` makes it right-to-left). You don't need to add the language to `config.toml`.
 
 Unlike a translation, the page stays in the same section, feed and tag pages as your other posts, and tabi's interface (menu, dates…) stays in your site's language.
+
+To [set the language for a whole section](@/blog/mastering-tabi-settings/index.md#page-language), add `lang = "nl"` under `[extra]` in the section's `_index.md`. Individual posts can override it with their own `lang`.
 
 ## What are these two letter codes?
 

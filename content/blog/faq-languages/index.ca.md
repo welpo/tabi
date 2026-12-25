@@ -1,7 +1,7 @@
 +++
 title = "Lost in Translation? Explora les capacitats multilingües de tabi"
 date = 2023-09-12
-updated = 2026-12-18
+updated = 2026-12-25
 description = "Descobreix com tabi t'ajuda a connectar amb una audiència global gràcies a les seves funcions multilingües. Aprèn a canviar la llengua per defecte, afegir més llengües i aportar les teves pròpies traduccions."
 
 [taxonomies]
@@ -104,6 +104,8 @@ lang = "nl"
 Així tabi indica als navegadors, lectors de pantalla, cercadors i lectors de feeds que la pàgina està en neerlandès, i n'ajusta la direcció del text (amb `lang = "ar"` es mostra de dreta a esquerra). No cal afegir la llengua a `config.toml`.
 
 A diferència d'una traducció, la pàgina es queda a la mateixa secció, feed i pàgines d'etiquetes que la resta de publicacions, i la interfície de tabi (menú, dates…) es manté en la llengua del teu lloc.
+
+Per [establir la llengua de tota una secció](@/blog/mastering-tabi-settings/index.ca.md#llengua-de-la-pagina), afegeix `lang = "nl"` sota `[extra]` al fitxer `_index.md` de la secció. Si un article té un valor propi de `lang`, aquest té prioritat.
 
 ## Què són aquests codis de dues lletres?
 

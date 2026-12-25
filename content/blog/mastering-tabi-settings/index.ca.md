@@ -1,7 +1,7 @@
 +++
 title = "Domina la configuració de tabi: guia completa"
 date = 2023-09-18
-updated = 2026-09-13
+updated = 2026-12-25
 description = "Descobreix les múltiples maneres en què pots personalitzar tabi."
 
 [taxonomies]
@@ -73,6 +73,26 @@ Per a detalls tècnics sobre la implementació de la cerca, incloent quan es car
 ## Suport multilingüe
 
 tabi ofereix suport multilingüe complet per al teu lloc Zola, des de configurar un idioma predeterminat fins a afegir tots els que vulguis. Consulta les [preguntes freqüents sobre idiomes](@/blog/faq-languages/index.ca.md) per a més informació.
+
+### Llengua de la pàgina
+
+| Pàgina | Secció | `config.toml` | Segueix la jerarquia | Requereix JavaScript |
+|:------:|:------:|:-------------:|:--------------------:|:--------------------:|
+|   ✅   |   ✅   |      ❌       |          ✅          |          ❌          |
+
+Pots indicar la llengua de cada pàgina al front matter. Per exemple, si tens un blog en anglès i hi vols publicar un article en neerlandès, el front matter de l'article podria començar així.
+
+```toml,hl_lines=02-03
+title = "Een Nederlandse post"
+[extra]
+lang = "nl"
+```
+
+Per fer servir el neerlandès en tota una secció, afegeix `lang = "nl"` sota `[extra]` al fitxer `_index.md` de la secció. La llengua s'aplica tant al llistat de la secció com a les seves pàgines. Si una pàgina té una llengua definida, aquesta té prioritat. Si ni la pàgina ni la secció defineixen `lang`, tabi fa servir la llengua que Zola assigna a la pàgina.
+
+tabi estableix l'atribut `lang` de la pàgina, ajusta la direcció del text i indica la llengua de l'article al feed Atom. Per exemple, amb `lang = "ar"` el text es mostra de dreta a esquerra. Els navegadors, els lectors de pantalla, els cercadors i les eines de traducció fan servir aquesta informació.
+
+A diferència del que passa amb una [traducció](@/blog/faq-languages/index.ca.md), l'article continua apareixent a la mateixa secció, al mateix feed i a les mateixes pàgines d'etiquetes que els altres articles. La interfície de tabi (menú, dates…) manté la llengua del lloc web. No cal afegir la nova llengua a `config.toml`.
 
 ---
 
