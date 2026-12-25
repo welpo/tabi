@@ -16,6 +16,7 @@
     {%- if hcard.avatar -%}
     <img
       class="u-photo"
+      decoding="async"
       src="{{ get_url(path=hcard.avatar, cachebust=true) }}"
       width="200"
       height="200"
