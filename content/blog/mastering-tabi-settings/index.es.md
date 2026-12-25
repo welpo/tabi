@@ -1,7 +1,7 @@
 +++
 title = "Domina la configuración de tabi: guía completa"
 date = 2023-09-18
-updated = 2026-09-13
+updated = 2026-12-25
 description = "Descubre las múltiples maneras en que puedes personalizar tabi."
 
 [taxonomies]
@@ -72,7 +72,27 @@ Para detalles técnicos sobre la implementación de la búsqueda en tabi, incluy
 
 ## Soporte multilingüe
 
-tabi ofrece soporte multilingüe completo para tu sitio Zola, desde configurar un idioma predeterminado hasta añadir todos los que desees. Consulta la [preguntas frecuentes sobre idiomas](@/blog/faq-languages/index.es.md) para más información.
+tabi ofrece soporte multilingüe completo para tu sitio Zola, desde configurar un idioma predeterminado hasta añadir todos los que desees. Consulta las [preguntas frecuentes sobre idiomas](@/blog/faq-languages/index.es.md) para más información.
+
+### Idioma de la página
+
+| Página | Sección | `config.toml` | Sigue la jerarquía | Requiere JavaScript |
+|:------:|:-------:|:-------------:|:------------------:|:-------------------:|
+|   ✅   |   ✅    |      ❌       |         ✅         |         ❌          |
+
+Puedes indicar el idioma de cada página en el front matter. Por ejemplo, si tienes un blog en inglés y quieres publicar un artículo en neerlandés, el front matter del artículo podría empezar así.
+
+```toml,hl_lines=02-03
+title = "Een Nederlandse post"
+[extra]
+lang = "nl"
+```
+
+Para usar el neerlandés en toda una sección, añade `lang = "nl"` bajo `[extra]` en el archivo `_index.md` de la sección. El idioma se aplica tanto al listado de la sección como a sus páginas. Si una página define su propio idioma, este tiene prioridad. Si ni la página ni la sección definen `lang`, tabi usa el idioma que Zola asigna a la página.
+
+tabi establece el atributo `lang` de la página, ajusta la dirección del texto e indica el idioma del artículo en el feed Atom. Por ejemplo, con `lang = "ar"` el texto se muestra de derecha a izquierda. Los navegadores, los lectores de pantalla, los buscadores y las herramientas de traducción usan esta información.
+
+A diferencia de lo que ocurre con una [traducción](@/blog/faq-languages/index.es.md), el artículo sigue apareciendo en la misma sección, en el mismo feed y en las mismas páginas de etiquetas que los demás artículos. La interfaz de tabi (menú, fechas…) mantiene el idioma del sitio. No hace falta añadir el nuevo idioma a `config.toml`.
 
 ---
 

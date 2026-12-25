@@ -15,17 +15,19 @@ This variable will hold all the text strings for the language #}
 {%- if not paginator is defined -%}{%- set paginator = {} -%}{%- endif -%}
 {#- Zola renders 404.html without a current_path, and every other page with one. -#}
 {%- set is_404 = not current_path is defined -%}
+{#- Pages inherit their section's content language. The interface keeps Zola's language. -#}
+{%- set document_lang %}{{< evaluate_setting_priority setting="lang" use_config={false} default_global_value={lang} />}}{% endset -%}
 
 {%- set force_codeblock_ltr_value %}{{< evaluate_setting_priority setting="force_codeblock_ltr" default_global_value="true" />}}{% endset -%}
 <!DOCTYPE html>
-<html lang="{{ lang }}" {% if config.extra.default_theme -%}
+<html lang="{{ document_lang }}" {% if config.extra.default_theme -%}
     data-theme="{{config.extra.default_theme}}"
 {%- endif -%}{% if force_codeblock_ltr_value | trim == "false" -%}
     data-code-direction="inherit"{% endif %}>
 
 {% include "partials/header.html" %}
 
-<body dir="{{ text_direction(lang=lang) }}"{% if config.extra.override_serif_with_sans %} class="use-sans-serif"{% endif %}>
+<body dir="{{ text_direction(lang=document_lang) }}"{% if config.extra.override_serif_with_sans %} class="use-sans-serif"{% endif %}>
     <a href="#main-content" id="skip-link">{{< translate key="skip_to_content" default="Skip to content" />}}</a>
     {% include "partials/nav.html" %}
     <div class="content" id="main-content">

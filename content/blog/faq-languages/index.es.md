@@ -1,7 +1,7 @@
 +++
 title = "¿Lost in Translation? Explora las capacidades multilingües de tabi"
 date = 2023-09-12
-updated = 2026-09-13
+updated = 2026-12-25
 description = "Descubre cómo tabi te ayuda a conectar con una audiencia global gracias a sus funciones multilingües. Aprende a cambiar el idioma por defecto, añadir más idiomas y aportar tus propias traducciones."
 
 [taxonomies]
@@ -90,6 +90,22 @@ title = "Mi web"
 ```
 
 En cada sección de idioma puedes establecer otras variables como `taxonomies`, `description`… Consulta la [documentación de soporte multilingüe de Zola](https://www.getzola.org/documentation/content/multilingual/) para más información.
+
+## ¿Puedo escribir un solo artículo en otro idioma?
+
+Sí. Si una página está escrita en un idioma distinto al del resto de tu sitio (por ejemplo, un artículo en neerlandés en un blog en inglés), establece su idioma en el front matter de la página:
+
+```toml,hl_lines=02-03
+title = "Een Nederlandse post"
+[extra]
+lang = "nl"
+```
+
+Así tabi indica a navegadores, lectores de pantalla, buscadores y lectores de feeds que la página está en neerlandés, y ajusta la dirección del texto (con `lang = "ar"` se muestra de derecha a izquierda). No hace falta añadir el idioma a `config.toml`.
+
+A diferencia de una traducción, la página sigue en la misma sección, feed y páginas de etiquetas que tus otros artículos, y la interfaz de tabi (menú, fechas…) sigue en el idioma de tu sitio.
+
+Para [establecer el idioma de toda una sección](@/blog/mastering-tabi-settings/index.es.md#idioma-de-la-pagina), añade `lang = "nl"` bajo `[extra]` en el archivo `_index.md` de la sección. Si un artículo tiene su propio valor de `lang`, este tiene prioridad.
 
 ## ¿Qué son estos códigos de dos letras?
 
