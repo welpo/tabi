@@ -127,6 +127,13 @@ stylesheets = []
 # Note: To ensure accuracy in terms of matching content, consider setting 'canonical_url' individually per page.
 # base_canonical_url = "https://example.com"
 
+# Ask search engines not to index these types of pages (with a "noindex" robots meta tag), and leave them out of the sitemap.
+# "taxonomy_list" is the list of a taxonomy's terms (e.g. /tags/), and "taxonomy_single" a term's page (e.g. /tags/rust/).
+# For one taxonomy's pages only, use its name: "tags/list" and "tags/single".
+# To hide a single page or section, set `noindex = true` in the [extra] section of its front matter.
+# Example: noindex_page_types = ["taxonomy_list", "taxonomy_single"]
+noindex_page_types = []
+
 # Remote repository for your Zola site.
 # Used for `show_remote_changes` and `show_remote_source` (see below).
 # Supports GitHub, GitLab, Gitea, and Codeberg.
