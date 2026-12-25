@@ -193,7 +193,6 @@ Current section extra: {% if current_section %}{{ current_section.extra | json_e
             {% endif %}
         </ul>
 
-        {#- The h-card is a <span>, which isn't allowed inside the <ul>. -#}
         {%- if config.extra.hcard and config.extra.hcard.enable and ( not author_list or author_list is containing(pat=config.author)) -%}
             {% include "partials/hcard_small.html" %}
         {%- endif -%}
