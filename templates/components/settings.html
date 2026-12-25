@@ -7,9 +7,10 @@ Parameters:
     - setting: The name of the setting to evaluate.
     - page: The page object containing settings.
     - default_global_value: The setting's default value.
+    - use_config: Whether to look up the setting in config.extra.
 #}
 
-{% component evaluate_setting_priority(setting: string, @page = {}, @config: map, @lang: string, @section = {}, default_global_value = "") %}
+{% component evaluate_setting_priority(setting: string, @page = {}, @config: map, @lang: string, @section = {}, default_global_value = "", use_config = true) %}
 
 {%- if section -%}
     {%- set current_section = section -%}
@@ -63,11 +64,10 @@ Parameters:
     {%- set section_value = current_section.extra[setting] | default(value="") -%}
 {%- endif -%}
 
-{%- set priority_order = [
-    page_value,
-    section_value,
-    config.extra[setting] | default(value="")
-] -%}
+{%- set priority_order = [page_value, section_value] -%}
+{%- if use_config -%}
+    {%- set priority_order = [...priority_order, config.extra[setting] | default(value="")] -%}
+{%- endif -%}
 
 {%- set output = default_global_value -%}
 

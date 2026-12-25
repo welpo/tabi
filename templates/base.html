@@ -15,9 +15,8 @@ This variable will hold all the text strings for the language #}
 {%- if not paginator is defined -%}{%- set paginator = {} -%}{%- endif -%}
 {#- Zola renders 404.html without a current_path, and every other page with one. -#}
 {%- set is_404 = not current_path is defined -%}
-{#- A page can declare the language of its content with `extra.lang`, e.g. a Dutch post on an
-English site. It only sets the document's language and direction; the interface keeps `lang`. -#}
-{%- set document_lang = page?.extra?.lang | default(value=lang) -%}
+{#- Pages inherit their section's content language. The interface keeps Zola's language. -#}
+{%- set document_lang %}{{< evaluate_setting_priority setting="lang" use_config={false} default_global_value={lang} />}}{% endset -%}
 
 {%- set force_codeblock_ltr_value %}{{< evaluate_setting_priority setting="force_codeblock_ltr" default_global_value="true" />}}{% endset -%}
 <!DOCTYPE html>

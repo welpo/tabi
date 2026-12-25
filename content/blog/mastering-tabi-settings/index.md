@@ -1,7 +1,7 @@
 +++
 title = "Mastering tabi Settings: A Comprehensive Guide"
 date = 2023-09-18
-updated = 2026-09-13
+updated = 2026-12-25
 description = "Discover the many ways you can customise your tabi site."
 
 [taxonomies]
@@ -78,7 +78,7 @@ tabi offers comprehensive multilingual support for your Zola site, from setting 
 
 | Page | Section | `config.toml` | Follows Hierarchy | Requires JavaScript |
 |:----:|:-------:|:-------------:|:-----------------:|:-------------------:|
-|  ✅  |   ❌    |      ❌       |         ❌        |         ❌          |
+|  ✅  |   ✅    |      ❌       |         ✅        |         ❌          |
 
 If a page is written in a different language than the rest of your site (for example, a Dutch post on an English blog), set its language in the page's front matter:
 
@@ -87,6 +87,8 @@ title = "Een Nederlandse post"
 [extra]
 lang = "nl"
 ```
+
+To set the language for a whole section, add `lang = "nl"` under `[extra]` in its `_index.md`. This applies to the section listing and its pages. A page can override the section's language. If neither sets `lang`, tabi uses Zola's language for the current page.
 
 This sets the page's `lang` attribute and text direction (so `lang = "ar"` makes the page right-to-left), and marks the post's language in the Atom feed. Browsers, screen readers, search engines and translation tools use these.
 
