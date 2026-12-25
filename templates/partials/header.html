@@ -96,10 +96,7 @@
     {%- elif section.description %}
         <meta name="description" content="{{ section.description }}" />
         <meta property="og:description" content="{{ section.description }}" />
-    {%- elif page.summary %}
-        <meta name="description" content="{{ page.summary | striptags | trim_end(pat=".") }}…" />
-        <meta property="og:description" content="{{ page.summary | striptags | trim_end(pat=".") }}…" />
-    {%- else %}
+    {%- elif section and section.relative_path is starting_with(pat="_index.") %}
         <meta name="description" content="{{ config.description }}" />
         <meta property="og:description" content="{{ config.description }}" />
     {%- endif %}
