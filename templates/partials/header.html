@@ -108,7 +108,27 @@
         <meta name="robots" content="noindex, follow" />
     {% endif %}
 
-    <meta property="og:title" content="{{ page.title or config.title }}" />
+    {#- Same cascade as partials/title.html, without the site name -#}
+    {%- set base_path = "/" -%}
+    {%- if lang != config.default_language -%}
+        {%- set base_path = "/" ~ lang ~ "/" -%}
+    {%- endif -%}
+    {%- if current_path and current_path == base_path -%}
+        {%- set og_title = config.title -%}
+    {%- elif title -%}
+        {%- set og_title = title -%}
+    {%- elif section.title -%}
+        {%- set og_title = section.title -%}
+    {%- elif page.title -%}
+        {%- set og_title = page.title -%}
+    {%- elif term.name -%}
+        {%- set og_title = term.name -%}
+    {%- elif taxonomy.name -%}
+        {%- set og_title = language_strings[taxonomy.name] | default(value=taxonomy.name) | capitalize -%}
+    {%- else -%}
+        {%- set og_title = "404" -%}
+    {%- endif %}
+    <meta property="og:title" content="{{ og_title }}" />
     <meta property="og:type" content="{% if section and section.relative_path is starting_with(pat="_index.") %}website{% else %}article{% endif %}" />
 
     {# Image for social media sharing #}
