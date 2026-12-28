@@ -318,6 +318,10 @@ socials = [
     { name = "spotify", url = "https://open.spotify.com/artist/5Hv2bYBhMp1lUHFri06xkE", icon = "spotify" },
 ]
 
+# Page that describes you, as a content path.
+# It gets og:type "profile" (with your name from [extra.hcard]), and posts name it in article:author.
+# profile_page = "pages/about/index.md"
+
 # Fediverse profile.
 # Adds metadata to feature the author's profile in Mastodon link previews.
 # Example: for @username@example.com, use:
@@ -513,6 +517,8 @@ domain = ""
 # You can add any property from https://microformats.org/wiki/h-card#Properties
 # Make sure to replace all '-' characters by '_'
 # Examples:
+# p_given_name = "John"
+# p_family_name = "Doe"
 # p_nickname = "nickname"
 # p_locality = "Bordeaux"
 # p_country_name = "France"

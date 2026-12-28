@@ -109,7 +109,39 @@
     {% endif %}
 
     <meta property="og:title" content="{{ page.title or config.title }}" />
-    <meta property="og:type" content="{% if section and section.relative_path is starting_with(pat="_index.") %}website{% else %}article{% endif %}" />
+    {#- og:type is "profile" for the page named by extra.profile_page, "article" for dated pages and "website" for the rest. -#}
+    {%- set profile_page_path = config.extra.profile_page | default(value="") -%}
+    {%- set is_profile_page = profile_page_path and page?.relative_path == profile_page_path -%}
+    {%- set article_tags = page?.taxonomies?.tags | default(value=[]) -%}
+    {%- set hcard = config.extra.hcard | default(value={}) %}
+    <meta property="og:type" content="{% if is_profile_page %}profile{% elif page?.date %}article{% else %}website{% endif %}" />
+    {#- The fields that go with og:type. #}
+    {%- if page?.date and not is_profile_page %}
+        <meta property="article:published_time" content="{{ page.date }}" />
+        {%- if page.updated %}
+        <meta property="article:modified_time" content="{{ page.updated }}" />
+        {%- endif %}
+        {%- if profile_page_path %}
+        {%- set author_page = get_page(path=profile_page_path) %}
+        <meta property="article:author" content="{{ author_page.permalink }}" />
+        {%- endif %}
+        {%- if article_tags | length > 0 %}
+        <meta property="article:section" content="{{ article_tags | first }}" />
+        {%- endif %}
+        {%- for tag in article_tags %}
+        <meta property="article:tag" content="{{ tag }}" />
+        {%- endfor %}
+    {%- elif is_profile_page %}
+        {%- if hcard.p_given_name %}
+        <meta property="profile:first_name" content="{{ hcard.p_given_name }}" />
+        {%- endif %}
+        {%- if hcard.p_family_name %}
+        <meta property="profile:last_name" content="{{ hcard.p_family_name }}" />
+        {%- endif %}
+        {%- if hcard.p_nickname %}
+        <meta property="profile:username" content="{{ hcard.p_nickname }}" />
+        {%- endif %}
+    {%- endif %}
 
     {# Image for social media sharing #}
     {%- include "partials/social_media_images.html" -%}
