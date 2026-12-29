@@ -106,6 +106,8 @@
 
     {% if is_404 %}
         <meta name="robots" content="noindex, follow" />
+    {% else %}
+        <meta name="robots" content="max-image-preview:large" />
     {% endif %}
 
     <meta property="og:title" content="{{ page.title or config.title }}" />
