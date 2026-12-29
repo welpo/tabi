@@ -114,6 +114,9 @@
     {# Image for social media sharing #}
     {%- include "partials/social_media_images.html" -%}
 
+    {# Structured data (JSON-LD) for search engines #}
+    {%- include "partials/structured_data.html" -%}
+
     {# Add og:locale and hreflang tags for multilingual sites #}
     {%- if config.languages | length > 0 and current_url %}
         {%- include "partials/multilingual_tags.html" -%}
