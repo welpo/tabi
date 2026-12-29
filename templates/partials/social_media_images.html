@@ -48,9 +48,13 @@
             Please ensure the file exists at one of these locations.") }}
     {% endif %}
 
+    {#- The alt text is the og:title when header.html sets one, else the page title. -#}
+    {%- set card_alt = og_title | default(value=page.title or section.title or config.title) %}
     <meta property="og:image" content="{{ get_url(path=final_path, cachebust=true) }}" />
+    <meta property="og:image:alt" content="{{ card_alt }}" />
     <meta property="og:image:width" content="{{ meta.width }}" />
     <meta property="og:image:height" content="{{ meta.height }}" />
     <meta name="twitter:image" content="{{ get_url(path=final_path, cachebust=true) }}" />
+    <meta name="twitter:image:alt" content="{{ card_alt }}" />
     <meta name="twitter:card" content="summary_large_image" />
 {% endif %}
