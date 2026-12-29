@@ -1,7 +1,7 @@
 +++
 title = "Custom components"
 date = 2023-02-19
-updated = 2026-09-13
+updated = 2026-12-29
 description = "This theme includes some useful custom components that you can use to enhance your posts. Whether you want to display images that adapt to light and dark themes, or format a professional-looking reference section, these custom components have got you covered."
 aliases = ["tags/shortcodes"]
 
@@ -112,7 +112,7 @@ All image components support absolute paths, relative paths, and remote sources 
 
 All image components have these optional parameters:
 
-- `raw_path`. Defaults to `false`. If set to `true`, the `src` parameter will be used as is. Useful for colocated assets with a custom slug (see [Zola issue #2598](https://github.com/getzola/zola/issues/2598)).
+- `raw_path`. Defaults to `false`. If set to `true`, the `src` parameter will be used as is.
 - `inline`. Defaults to `false`. If set to `true`, the image will be displayed inline with the text.
 - `full_width`. Defaults to `false` (see [below](#full-width-image))
 - `lazy_loading`. Defaults to `true`.

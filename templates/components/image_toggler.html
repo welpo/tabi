@@ -32,9 +32,15 @@
     {%- set relative_default_path = colocated_path ~ default_src -%}
     {%- set default_meta = get_image_metadata(path=relative_default_path, allow_missing=true) -%}
     {%- if not default_meta -%}
+        {%- set relative_default_path = default_src -%}
         {%- set default_image_url = get_url(path=default_src, cachebust=true) -%}
     {%- else -%}
         {%- set default_image_url = get_url(path=relative_default_path, cachebust=true) -%}
+    {%- endif -%}
+    {#- Zola publishes colocated assets under the page URL (language prefix, slug) -#}
+    {%- set default_asset_path = ("/" ~ relative_default_path) | regex_replace(pattern="/([.]?/)+", rep="/") -%}
+    {%- if page.assets and default_asset_path in page.assets -%}
+        {%- set default_image_url = default_image_url | replace(from=get_url(path=relative_default_path), to=page.permalink ~ (default_asset_path | trim_start(pat="/" ~ colocated_path))) -%}
     {%- endif -%}
 {%- endif -%}
 
@@ -45,9 +51,15 @@
     {%- set relative_toggled_path = colocated_path ~ toggled_src -%}
     {%- set toggled_meta = get_image_metadata(path=relative_toggled_path, allow_missing=true) -%}
     {%- if not toggled_meta -%}
+        {%- set relative_toggled_path = toggled_src -%}
         {%- set toggled_image_url = get_url(path=toggled_src, cachebust=true) -%}
     {%- else -%}
         {%- set toggled_image_url = get_url(path=relative_toggled_path, cachebust=true) -%}
+    {%- endif -%}
+    {#- Zola publishes colocated assets under the page URL (language prefix, slug) -#}
+    {%- set toggled_asset_path = ("/" ~ relative_toggled_path) | regex_replace(pattern="/([.]?/)+", rep="/") -%}
+    {%- if page.assets and toggled_asset_path in page.assets -%}
+        {%- set toggled_image_url = toggled_image_url | replace(from=get_url(path=relative_toggled_path), to=page.permalink ~ (toggled_asset_path | trim_start(pat="/" ~ colocated_path))) -%}
     {%- endif -%}
 {%- endif -%}
 

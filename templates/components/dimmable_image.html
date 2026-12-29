@@ -17,9 +17,15 @@
     {#- Fallback to absolute path if relative path doesn't work -#}
     {%- if not meta -%}
         {%- set meta = get_image_metadata(path=src, allow_missing=true) -%}
+        {%- set relative_path = src -%}
         {%- set image_url = get_url(path=src, cachebust=true) -%}
     {%- else -%}
         {%- set image_url = get_url(path=relative_path, cachebust=true) -%}
+    {%- endif -%}
+    {#- Zola publishes colocated assets under the page URL (language prefix, slug) -#}
+    {%- set asset_path = ("/" ~ relative_path) | regex_replace(pattern="/([.]?/)+", rep="/") -%}
+    {%- if page.assets and asset_path in page.assets -%}
+        {%- set image_url = image_url | replace(from=get_url(path=relative_path), to=page.permalink ~ (asset_path | trim_start(pat="/" ~ colocated_path))) -%}
     {%- endif -%}
 {%- endif -%}
 

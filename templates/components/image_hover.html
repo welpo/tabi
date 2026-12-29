@@ -28,9 +28,15 @@
     {%- set relative_default_path = colocated_path ~ default_src -%}
     {%- set default_meta = get_image_metadata(path=relative_default_path, allow_missing=true) -%}
     {%- if not default_meta -%}
+        {%- set relative_default_path = default_src -%}
         {%- set default_image_url = get_url(path=default_src, cachebust=true) -%}
     {%- else -%}
         {%- set default_image_url = get_url(path=relative_default_path, cachebust=true) -%}
+    {%- endif -%}
+    {#- Zola publishes colocated assets under the page URL (language prefix, slug) -#}
+    {%- set default_asset_path = ("/" ~ relative_default_path) | regex_replace(pattern="/([.]?/)+", rep="/") -%}
+    {%- if page.assets and default_asset_path in page.assets -%}
+        {%- set default_image_url = default_image_url | replace(from=get_url(path=relative_default_path), to=page.permalink ~ (default_asset_path | trim_start(pat="/" ~ colocated_path))) -%}
     {%- endif -%}
 {%- endif -%}
 
@@ -41,9 +47,15 @@
     {%- set relative_hovered_path = colocated_path ~ hovered_src -%}
     {%- set hovered_meta = get_image_metadata(path=relative_hovered_path, allow_missing=true) -%}
     {%- if not hovered_meta -%}
+        {%- set relative_hovered_path = hovered_src -%}
         {%- set hovered_image_url = get_url(path=hovered_src, cachebust=true) -%}
     {%- else -%}
         {%- set hovered_image_url = get_url(path=relative_hovered_path, cachebust=true) -%}
+    {%- endif -%}
+    {#- Zola publishes colocated assets under the page URL (language prefix, slug) -#}
+    {%- set hovered_asset_path = ("/" ~ relative_hovered_path) | regex_replace(pattern="/([.]?/)+", rep="/") -%}
+    {%- if page.assets and hovered_asset_path in page.assets -%}
+        {%- set hovered_image_url = hovered_image_url | replace(from=get_url(path=relative_hovered_path), to=page.permalink ~ (hovered_asset_path | trim_start(pat="/" ~ colocated_path))) -%}
     {%- endif -%}
 {%- endif -%}
 
