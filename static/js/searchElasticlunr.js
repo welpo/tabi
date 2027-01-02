@@ -2575,9 +2575,11 @@ window.onload = function () {
         return;
     }
 
-    const lang = document.documentElement.lang;
     const searchInput = document.getElementById('searchInput');
     const searchModal = document.getElementById('searchModal');
+    // Zola's language, which the result strings and search index use. A page with
+    // `extra.lang` has a different `lang` attribute on <html>.
+    const lang = searchModal.dataset.lang || document.documentElement.lang;
     const searchButton = document.getElementById('search-button');
     const clearSearchButton = document.getElementById('clear-search');
     const resultsContainer = document.getElementById('results-container');
@@ -2750,9 +2752,7 @@ window.onload = function () {
                 );
             } else {
                 // If the index is not pre-loaded, fetch it from the JSON file.
-                const language = document.documentElement
-                    .getAttribute('lang')
-                    .substring(0, 2);
+                const language = lang.substring(0, 2);
                 let basePath = document
                     .querySelector("meta[name='base']")
                     .getAttribute('content');
