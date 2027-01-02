@@ -23,9 +23,15 @@
     {%- set relative_light_path = colocated_path ~ light_src -%}
     {%- set light_meta = get_image_metadata(path=relative_light_path, allow_missing=true) -%}
     {%- if not light_meta -%}
+        {%- set relative_light_path = light_src -%}
         {%- set light_image_url = get_url(path=light_src, cachebust=true) -%}
     {%- else -%}
         {%- set light_image_url = get_url(path=relative_light_path, cachebust=true) -%}
+    {%- endif -%}
+    {#- Zola publishes colocated assets under the page URL (language prefix, slug) -#}
+    {%- set light_asset_path = ("/" ~ relative_light_path) | regex_replace(pattern="/([.]?/)+", rep="/") -%}
+    {%- if page.assets and light_asset_path in page.assets -%}
+        {%- set light_image_url = light_image_url | replace(from=get_url(path=relative_light_path), to=page.permalink ~ (light_asset_path | trim_start(pat="/" ~ colocated_path))) -%}
     {%- endif -%}
 {%- endif -%}
 
@@ -36,9 +42,15 @@
     {%- set relative_dark_path = colocated_path ~ dark_src -%}
     {%- set dark_meta = get_image_metadata(path=relative_dark_path, allow_missing=true) -%}
     {%- if not dark_meta -%}
+        {%- set relative_dark_path = dark_src -%}
         {%- set dark_image_url = get_url(path=dark_src, cachebust=true) -%}
     {%- else -%}
         {%- set dark_image_url = get_url(path=relative_dark_path, cachebust=true) -%}
+    {%- endif -%}
+    {#- Zola publishes colocated assets under the page URL (language prefix, slug) -#}
+    {%- set dark_asset_path = ("/" ~ relative_dark_path) | regex_replace(pattern="/([.]?/)+", rep="/") -%}
+    {%- if page.assets and dark_asset_path in page.assets -%}
+        {%- set dark_image_url = dark_image_url | replace(from=get_url(path=relative_dark_path), to=page.permalink ~ (dark_asset_path | trim_start(pat="/" ~ colocated_path))) -%}
     {%- endif -%}
 {%- endif -%}
 

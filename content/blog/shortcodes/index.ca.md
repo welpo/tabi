@@ -1,7 +1,7 @@
 +++
 title = "Components personalitzats"
 date = 2023-02-19
-updated = 2026-09-13
+updated = 2026-12-29
 description = "Aquest tema inclou alguns components personalitzats útils que pots utilitzar per millorar les teves publicacions. Ja sigui per mostrar imatges que s'adapten als temes clar i fosc, o per donar format a una secció de referències amb un aspecte professional, aquests components personalitzats t'ajudaran."
 aliases = ["ca/tags/shortcodes"]
 
@@ -112,7 +112,7 @@ Tots els components d'imatge admeten rutes absolutes, rutes relatives, i fonts r
 
 Tots els components d'imatge tenen els següents paràmetres opcionals:
 
-- `raw_path`. Per defecte és `false`. Si es configura a `true`, el paràmetre `src` s'utilitzarà tal qual. Útil per a actius ubicats a la mateixa carpeta que tenen un slug personalitzat (vegeu [Zola issue #2598](https://github.com/getzola/zola/issues/2598)).
+- `raw_path`. Per defecte és `false`. Si es configura a `true`, el paràmetre `src` s'utilitzarà tal qual.
 - `inline`. Valor predeterminat: `false`. Si s'estableix a `true`, la imatge es mostrarà en línia amb el text.
 - `full_width`. Valor predeterminat: `false` (vegeu [a sota](#imatge-d-amplada-completa)).
 - `lazy_loading`. Valor predeterminat: `true`.
